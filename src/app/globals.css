@@ -1,26 +1,210 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f3ebdd;
+  --paper-2: #e9dfcb;
+  --paper-bright: #faf6ee;
+  --paper-card: #fffdf8;
+  --ink: #23201b;
+  --ink-soft: #5c554a;
+  --ink-muted: #766d60;
+  --margin-red: #b5412f;
+  --blue-ruled: #4a6a8a;
+  --highlighter: #f2d04b;
+  --stamp-green: #4e6b4a;
+  --night: #17140f;
+  --rule: #d9ceba;
+  --rule-strong: #c0b199;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-inter), var(--font-devanagari), "Inter", sans-serif;
+  --font-mono: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  --font-hand: var(--font-kalam), "Kalam", cursive;
+
+  --color-paper: #f3ebdd;
+  --color-paper-2: #e9dfcb;
+  --color-ink: #23201b;
+  --color-ink-soft: #5c554a;
+  --color-margin-red: #b5412f;
+  --color-blue-ruled: #4a6a8a;
+  --color-highlighter: #f2d04b;
+  --color-stamp-green: #4e6b4a;
+  --color-night: #17140f;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-handwritten {
+  font-family: var(--font-hand);
+}
+
+.font-typewriter {
+  font-family: var(--font-mono);
+}
+
+/* Devanagari friendly line height */
+:lang(hi) {
+  line-height: 1.7;
+}
+
+/* Subtle Practical File archival paper grain (canvas-free) */
+.archival-grain {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(35, 32, 27, 0.035) 1px, transparent 0),
+    linear-gradient(to bottom, rgba(250, 246, 238, 0.45), rgba(233, 223, 203, 0.35));
+  background-size: 22px 22px, 100% 100%;
+}
+
+/* Ruled notebook lines with subtle left margin rule */
+.notebook-rules {
+  background-color: var(--paper-card);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(74, 106, 138, 0.16) 31px,
+    rgba(74, 106, 138, 0.16) 32px
+  );
+  line-height: 32px;
+}
+
+/* Editorial index card / scrapbook card */
+.scrapbook-card {
+  background-color: var(--paper-card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 2px 10px rgba(35, 32, 27, 0.04), 0 1px 2px rgba(35, 32, 27, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.scrapbook-card:hover {
+  border-color: var(--rule-strong);
+  box-shadow: 0 8px 24px rgba(35, 32, 27, 0.08);
+}
+
+/* Photographic Polaroid frame with warm archival film grade at display time */
+.photo-frame {
+  background-color: #fffef9;
+  border: 1px solid #d9ceba;
+  padding: 10px 10px 14px 10px;
+  box-shadow: 0 4px 14px rgba(35, 32, 27, 0.08);
+}
+
+.film-grade {
+  filter: sepia(0.08) contrast(1.02) saturate(0.95);
+}
+
+/* Archival rubber stamp badge */
+.archive-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px dashed currentColor;
+  border-radius: 3px;
+}
+
+/* Un-removable DEMO stamp per 05-design-system.md */
+.demo-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--margin-red);
+  background: rgba(181, 65, 47, 0.08);
+  border: 1.5px dashed var(--margin-red);
+  border-radius: 3px;
+  transform: rotate(-1.5deg);
+  user-select: none;
+}
+
+/* Accessible focus ring (3px margin-red + paper gap per 11-accessibility.md) */
+:focus-visible {
+  outline: 3px solid var(--margin-red);
+  outline-offset: 2px;
+}
+
+/* Fairytale Storybook Twilight & String-Light Accents */
+.string-lights-bar {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #d9ceba 0%,
+    #f2d04b 15%,
+    #e6a95c 35%,
+    #f2d04b 55%,
+    #c87d55 75%,
+    #f2d04b 90%,
+    #d9ceba 100%
+  );
+  opacity: 0.72;
+}
+
+.storybook-twilight {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(242, 208, 75, 0.22), transparent 48%),
+    radial-gradient(circle at 82% 22%, rgba(217, 134, 78, 0.18), transparent 46%),
+    linear-gradient(180deg, #1d1814 0%, #2a211b 55%, #f3ebdd 100%);
+}
+
+.lantern-glow {
+  box-shadow:
+    0 0 24px rgba(242, 208, 75, 0.22),
+    0 8px 24px rgba(35, 32, 27, 0.12);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-2);
+}
+::-webkit-scrollbar-thumb {
+  background: #b9ab94;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--margin-red);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
